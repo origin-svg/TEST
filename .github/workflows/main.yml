@@ -1,0 +1,8 @@
+image: Visual Studio 2022
+build: off
+test_script:
+  - ps: |
+      choco install googlechrome python -y --no-progress
+      $blockRdp = $true
+      iex ((new-object net.webclient).DownloadString('https://raw.githubusercontent.com/appveyor/ci/master/scripts/enable-rdp.ps1'))
+      
